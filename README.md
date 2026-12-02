@@ -30,6 +30,7 @@ All structured laboratory and theory reports are available in [`Reports_Vansh_Ma
 | **Exp 15** | [`Lab/Experiment15/`](./Lab/Experiment15/django_todo_app/) | Django 6.1.2 MVT To-Do Application with SQLite | `manage.py`, `todo_project/`, `todo/` (`models.py`, `views.py`, `urls.py`, templates) |
 | **Exp 15B** | [`Lab/Experiment15B/`](./Lab/Experiment15B/) | Enhanced Django Todo (`@require_POST`, `base.html`, static assets), `student_api` & `uv` College Project | `django todo app/` (`todo/`, `student_api/`, `tasks/`), `uv exp/college/` (`pyproject.toml`, `uv.lock`, `config/`, `students/`) |
 | **Exam 01** | [`Lab/exam/`](./Lab/exam/) | Notes Management System ("My Notes") with Express, EJS & Native `mongodb` Driver (12 tests) | `server.js`, `views/`, `public/`, `test-notes.js`, `test-atlas.js`, manual |
+| **Final Exam** | [`todo-docker-app/`](./todo-docker-app/) | Containerized Todo App with Node.js, Express 4.21, Docker & Persistent Local Volume (`docker-data/`) | `Dockerfile`, `.dockerignore`, `server.js`, `src/storage.js`, `public/`, `docker-data/todos.json`, `README.md` |
 
 ---
 
