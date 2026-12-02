@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo List | Containerized App</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">Docker Persistent Storage Demo</p>
+      <h1 id="main-content" tabindex="-1">Todo Manager</h1>
+      <p class="subtitle">Create, update, complete, and delete tasks stored in <code>docker-data/todos.json</code>.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section aria-labelledby="add-task-heading" class="card">
+      <h2 id="add-task-heading">Add a new task</h2>
+      <form id="todo-form" action="/api/todos" method="POST" novalidate aria-labelledby="add-task-heading">
+        <div class="field">
+          <label for="todo-title">Task title <span aria-hidden="true">*</span></label>
+          <input
+            type="text"
+            id="todo-title"
+            name="title"
+            required
+            maxlength="120"
+            enterkeyhint="next"
+            aria-describedby="todo-title-hint todo-title-error"
+          >
+          <span id="todo-title-hint" class="hint">Required, up to 120 characters.</span>
+          <span id="todo-title-error" class="error-text" hidden></span>
+        </div>
+
+        <div class="field">
+          <label for="todo-description">Notes (optional)</label>
+          <textarea
+            id="todo-description"
+            name="description"
+            rows="2"
+            maxlength="500"
+            enterkeyhint="done"
+            aria-describedby="todo-desc-hint"
+          ></textarea>
+          <span id="todo-desc-hint" class="hint">Optional details, up to 500 characters.</span>
+        </div>
+
+        <button type="submit" id="add-todo-btn" class="btn btn-primary">Add Task</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="task-list-heading" class="card">
+      <div class="list-header">
+        <h2 id="task-list-heading">Tasks</h2>
+        <div class="filter-group" role="group" aria-label="Filter tasks">
+          <button type="button" class="btn btn-chip" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="btn btn-chip" data-filter="active" aria-pressed="false">Active</button>
+          <button type="button" class="btn btn-chip" data-filter="completed" aria-pressed="false">Completed</button>
+        </div>
+      </div>
+
+      <p id="task-summary" class="summary">Loading tasks...</p>
+      <div id="status-announcer" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+      <div id="error-banner" class="error-banner" role="alert" hidden></div>
+
+      <ul id="todo-list" class="todo-list"></ul>
+      <p id="empty-state" class="empty-state" hidden>No tasks match the current view. Add one above to test persistence.</p>
+    </section>
+  </main>
+
+  <dialog id="edit-dialog" aria-labelledby="edit-dialog-title">
+    <form id="edit-form" method="dialog" novalidate>
+      <h2 id="edit-dialog-title">Edit task</h2>
+      <div class="field">
+        <label for="edit-title">Task title <span aria-hidden="true">*</span></label>
+        <input
+          type="text"
+          id="edit-title"
+          name="title"
+          required
+          maxlength="120"
+          aria-describedby="edit-title-error"
+        >
+        <span id="edit-title-error" class="error-text" hidden></span>
+      </div>
+
+      <div class="field">
+        <label for="edit-description">Notes (optional)</label>
+        <textarea id="edit-description" name="description" rows="3" maxlength="500"></textarea>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" id="cancel-edit-btn" class="btn btn-secondary">Cancel</button>
+        <button type="submit" id="save-edit-btn" class="btn btn-primary">Save Changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
